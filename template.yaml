@@ -9,18 +9,6 @@ Parameters:
     AllowedValues: [dev, staging, prod]
     Description: Environment name
 
-Globals:
-  Function:
-    Timeout: 30
-    MemorySize: 512
-    Runtime: nodejs20.x
-    Environment:
-      Variables:
-        ENVIRONMENT: !Ref Environment
-        PRIMARY_PROVIDER: ipapi
-        SECONDARY_PROVIDER: ipinfo
-        CACHE_TTL: 3600
-
 Resources:
   IPGeolocationFunction:
     Type: AWS::Serverless::Function
@@ -28,55 +16,15 @@ Resources:
       FunctionName: !Sub "ip-geolocation-${Environment}"
       CodeUri: ./src/
       Handler: index.handler
-      Description: Returns geolocation data for a given IP address
+      Runtime: nodejs20.x
+      Timeout: 30
+      MemorySize: 512
       Environment:
         Variables:
-          PRIMARY_PROVIDER_API_KEY: !Sub "{{resolve:secretsmanager:${Environment}/ip-geolocation:SecretString:primary_api_key}}"
-          SECONDARY_PROVIDER_API_KEY: !Sub "{{resolve:secretsmanager:${Environment}/ip-geolocation:SecretString:secondary_api_key}}"
-      Policies:
-        - Statement:
-            - Effect: Allow
-              Action:
-                - secretsmanager:GetSecretValue
-              Resource: !Sub "arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${Environment}/ip-geolocation-*"
-
-  # Function URL for HTTP access
-  IPGeolocationFunctionUrl:
-    Type: AWS::Lambda::Url
-    Properties:
-      FunctionName: !Ref IPGeolocationFunction
-      AuthType: NONE
-      Cors:
-        AllowCredentials: false
-        AllowHeaders: "'*'"
-        AllowMethods: "'GET,POST,OPTIONS'"
-        AllowOrigin: "'*'"
-        MaxAge: "'86400'"
-
-  # Secrets for API keys
-  IPGeolocationSecrets:
-    Type: AWS::SecretsManager::Secret
-    Properties:
-      Name: !Sub "${Environment}/ip-geolocation"
-      Description: API keys for IP geolocation providers
-      SecretString: !Sub |
-        {
-          "primary_api_key": "your_primary_api_key_here",
-          "secondary_api_key": "your_secondary_api_key_here"
-        }
+          ENVIRONMENT: !Ref Environment
+          CACHE_TTL: 3600
 
 Outputs:
-  FunctionUrl:
-    Description: "Function URL endpoint URL for IP Geolocation function"
-    Value: !GetAtt IPGeolocationFunctionUrl.FunctionUrl
-    Export:
-      Name: !Sub "${AWS::StackName}-FunctionUrl"
-  
   FunctionArn:
     Description: "Lambda Function ARN"
     Value: !GetAtt IPGeolocationFunction.Arn
-    Export:
-      Name: !Sub "${AWS::StackName}-FunctionArn"
-
-
-

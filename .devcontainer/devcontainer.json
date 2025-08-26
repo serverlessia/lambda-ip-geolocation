@@ -20,10 +20,7 @@
       ]
     }
   },
-  "postCreateCommand": "",
+  "postCreateCommand": ".devcontainer/scripts/postCreate.sh",
   "forwardPorts": [3000, 3001],
   "remoteUser": "node"
 }
-
-
-
