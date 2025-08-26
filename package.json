@@ -1,0 +1,36 @@
+{
+  "name": "lambda-ip-geolocation",
+  "version": "1.0.0",
+  "description": "AWS Lambda function for IP geolocation lookup",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:local": "node test-local.js",
+    "build": "sam build",
+    "deploy": "sam deploy --guided",
+    "deploy:dev": "sam deploy --config-env dev",
+    "local": "sam local start-api",
+    "invoke": "sam local invoke IPGeolocationFunction --event events/event.json"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "ip",
+    "geolocation",
+    "serverless"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-location": "^3.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

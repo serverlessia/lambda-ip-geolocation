@@ -1,0 +1,16 @@
+{
+  "httpMethod": "GET",
+  "path": "/",
+  "queryStringParameters": {
+    "ip": "192.168.1.1"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "requestContext": {
+    "requestId": "test-private-ip"
+  }
+}
+
+
+

@@ -1,0 +1,17 @@
+{
+  "httpMethod": "GET",
+  "path": "/",
+  "queryStringParameters": {
+    "ip": "8.8.8.8",
+    "fields": "ip,country,city,lat"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "requestContext": {
+    "requestId": "test-fields-filter"
+  }
+}
+
+
+
